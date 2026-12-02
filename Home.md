@@ -24,4 +24,4 @@ botticelli is a visual reference engine for AI agents, delivered as an MCP serve
 | Look up a word | [Glossary](Glossary) |
 | Contribute | [Contributing](Contributing) |
 
-<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/plates/roadmap.jpg" width="760" alt="Charta Itineris: the roadmap as an expedition map"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/plates/roadmap.jpg" width="760" alt="Charta Itineris: the roadmap as a Renaissance star chart, with milestones as medallions on the zodiac band"></p>
