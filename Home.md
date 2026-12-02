@@ -6,7 +6,7 @@
 
 botticelli is a visual reference engine for AI agents, delivered as an MCP server. An agent searches Pinterest (Are.na is next), drops the noise (template shops, low-res thumbnails, reposts), sees the survivors on one numbered contact sheet, saves the picks with their origin and palette, and builds a moodboard.
 
-> **Status:** under construction. The Pinterest adapter, the pipeline and the library work and are tested. The MCP server is the next milestone. See the [Roadmap](Roadmap).
+> **Status:** under construction. The Pinterest adapter, the pipeline, the library and the MCP server (eight tools) work and are tested. The hunter and the `health` tool are the next milestone. See the [Roadmap](Roadmap).
 
 ## Start here
 
@@ -14,7 +14,7 @@ botticelli is a visual reference engine for AI agents, delivered as an MCP serve
 |---|---|
 | Understand what it is and how the parts fit | [Architecture](Architecture) |
 | Run it from source | [Getting started](Getting-Started) |
-| See every tool the agent will get | [Tools](Tools) |
+| See every tool the agent gets | [Tools](Tools) |
 | Know what each source can do, logged in or out | [Sources](Sources) |
 | Find where saved images go, and how moodboards work | [Library and moodboards](Library-And-Moodboards) |
 | Know why it keeps working when Pinterest changes | [Resilience](Resilience) |

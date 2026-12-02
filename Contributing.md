@@ -1,10 +1,10 @@
 # Contributing to botticelli
 
-> **Status:** botticelli is under construction (M0 to M3a built). These rules apply from the first pull request. Read [CONTEXT.md](https://github.com/vkmtx/botticelli/blob/dev/CONTEXT.md) first: its terms are used exactly, in code, docs, commits and issues.
+> **Status:** botticelli is under construction (M0 to M3b built). These rules apply from the first pull request. Read [CONTEXT.md](https://github.com/vkmtx/botticelli/blob/dev/CONTEXT.md) first: its terms are used exactly, in code, docs, commits and issues.
 
 ## In one minute
 
-Branch from `dev` as `feat/…`, `fix/…` or `docs/…`. Write the test first and watch it fail. Make it pass. Run `npm run typecheck && npm test`. Update the docs and `CHANGELOG.md`. Open a pull request to `dev` with `Closes #N`. No live network in unit tests, no native dependencies, no secrets in the diff.
+Branch from `dev` as `feat/…`, `fix/…` or `docs/…`. Write the test first and watch it fail. Make it pass. Run `npm run typecheck && npm run lint && npm test`. Update the docs and `CHANGELOG.md`. Open a pull request to `dev` with `Closes #N`. No live network in unit tests, no native dependencies, no secrets in the diff.
 
 ## Setup
 
@@ -15,17 +15,19 @@ git clone https://github.com/vkmtx/botticelli.git
 cd botticelli
 git switch dev
 npm ci
-npm run typecheck && npm test
+npm run typecheck && npm run lint && npm test
 ```
 
 | Script | What it does |
 |---|---|
 | `npm run build` | Compile `src/` to `dist/` (`tsc -p tsconfig.build.json`) |
 | `npm run typecheck` | `tsc --noEmit` over `src`, `test` and config files |
+| `npm run lint` | Biome lint over the repo (lint only, no formatter) |
 | `npm test` | Offline suite (vitest). Never touches the network |
+| `npm run test:coverage` | The offline suite with a V8 coverage report in `coverage/` |
 | `npm run test:live` | Live canary against the real sources. Opt-in, by hand. Not run in CI |
 
-CI runs typecheck, test and build on Node 22 and 24 for every pull request and every push to `dev` and `main`.
+CI runs typecheck, lint, test, build and `npm pack --dry-run` on Node 22, 22.19 (the minimum in `engines`) and 24 for every pull request and every push to `dev` and `main`. On Node 24 it also runs `npm run test:coverage` and uploads the report as an artifact; coverage is a report, not a gate. CodeQL scans the code on the same events.
 
 ## Branch model
 
@@ -63,7 +65,7 @@ Scopes:
 | `pipeline` | `src/pipeline/` |
 | `library` | `src/library/` |
 | `cache` | `src/cache/` |
-| `server` | `src/server/` (planned): MCP tools, handles |
+| `server` | `src/server/`: MCP tools, handles, config |
 | `docs` | `docs/`, README, CONTRIBUTING, ADRs |
 | `brand` | The visual identity and its assets |
 | `ci` | `.github/workflows/` and repo automation |
@@ -83,7 +85,7 @@ docs(library): explain sidecar fields
 A change is done when all of these are true:
 
 - [ ] Tests at the public seam cover the behaviour. They failed first.
-- [ ] `npm run typecheck` and `npm test` exit 0.
+- [ ] `npm run typecheck`, `npm run lint` and `npm test` exit 0.
 - [ ] The docs in `docs/` that describe the changed behaviour are updated. A built feature says `built (Mx)`. Planned work says `planned`.
 - [ ] `CHANGELOG.md` has an entry under `## [Unreleased]`.
 - [ ] A decision gets an ADR in `docs/adr/` (see below).
@@ -102,7 +104,7 @@ Test the public seams, not internals:
 - `extractRefs`;
 - the pipeline functions (input to output, pure);
 - the Library store (on a temporary folder);
-- the MCP tools (planned: an SDK client against the server with a fake source).
+- the MCP tools (an SDK client against the server with a fake source).
 
 ### Offline by default
 
@@ -129,7 +131,7 @@ Read [ADR 0001](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0001-sourc
 8. **Write the docs:** a section in [docs/sources.md](Sources) with the Capability table, inputs and limits, a line in [docs/configuration.md](Configuration) for any environment variable, and a `CHANGELOG.md` entry.
 9. **Check the boundary:** the pipeline, library and server must work with your Source without a change. If they need one, discuss it in the issue.
 
-Registering a Source in the server comes with M3b. Until then, an adapter is used by calling its factory.
+Registering a Source in the server is done in `src/server/index.ts`.
 
 ## Fixing a broken endpoint
 
@@ -195,8 +197,8 @@ A change that touches the Library, the cache, downloads or a credential also get
 - Versions follow [semver](https://semver.org/). Before v1 the minor number changes for features and the patch number for fixes. Breaking changes are allowed in 0.x and are written in the changelog.
 - Work lands on `dev` through pull requests. A release is a pull request from `dev` to `main`.
 - On the release pull request: move the `## [Unreleased]` entries of `CHANGELOG.md` under a new version heading with the date, and bump `version` in `package.json`.
-- After the merge, tag `main` as `vX.Y.Z`.
-- Publishing to npm is the last step. It is done by the maintainer, who confirms it first.
+- After the merge, tag `main` as `vX.Y.Z` and push the tag. The `release` workflow checks that the tag matches `package.json`, runs typecheck, test and build, packs the tarball and creates the GitHub release with the notes from the matching `## [X.Y.Z]` section of `CHANGELOG.md`. It fails when that section is missing.
+- Releases ship on GitHub only. Publishing to npm, if it ever happens, is done by the maintainer, who confirms it first.
 
 ## Questions
 
