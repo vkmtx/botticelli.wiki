@@ -1,1 +1,27 @@
-Welcome to the botticelli wiki!
+<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/brand/emblem.jpg" width="420" alt="botticelli emblem: a scallop shell whose ribs are picture strips"></p>
+
+<h1 align="center">botticelli</h1>
+
+<p align="center"><em>Ex multis pulcherrima</em>: out of many, the most beautiful.</p>
+
+botticelli is a visual reference engine for AI agents, delivered as an MCP server. An agent searches Pinterest (Are.na is next), drops the noise (template shops, low-res thumbnails, reposts), sees the survivors on one numbered contact sheet, saves the picks with their origin and palette, and builds a moodboard.
+
+> **Status:** under construction. The Pinterest adapter, the pipeline and the library work and are tested. The MCP server is the next milestone. See the [Roadmap](Roadmap).
+
+## Start here
+
+| If you want to… | Read |
+|---|---|
+| Understand what it is and how the parts fit | [Architecture](Architecture) |
+| Run it from source | [Getting started](Getting-Started) |
+| See every tool the agent will get | [Tools](Tools) |
+| Know what each source can do, logged in or out | [Sources](Sources) |
+| Find where saved images go, and how moodboards work | [Library and moodboards](Library-And-Moodboards) |
+| Know why it keeps working when Pinterest changes | [Resilience](Resilience) |
+| Tune it | [Configuration](Configuration) |
+| Use your own Pinterest login (planned, M5) | [Login](Login) |
+| Check what is sent where | [Privacy and terms](Privacy-And-Terms) |
+| Look up a word | [Glossary](Glossary) |
+| Contribute | [Contributing](Contributing) |
+
+<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/plates/roadmap.jpg" width="760" alt="Charta Itineris: the roadmap as an expedition map"></p>
