@@ -1,6 +1,6 @@
 # Contributing to botticelli
 
-> **Status:** botticelli is under construction (M0 to M3b built). These rules apply from the first pull request. Read [CONTEXT.md](https://github.com/vkmtx/botticelli/blob/dev/CONTEXT.md) first: its terms are used exactly, in code, docs, commits and issues.
+> **Status:** botticelli is under construction (M0 to M3b built). These rules apply from the first pull request. Read [CONTEXT.md](Context) first: its terms are used exactly, in code, docs, commits and issues.
 
 ## In one minute
 
@@ -27,7 +27,15 @@ npm run typecheck && npm run lint && npm test
 | `npm run test:coverage` | The offline suite with a V8 coverage report in `coverage/` |
 | `npm run test:live` | Live canary against the real sources. Opt-in, by hand. Not run in CI |
 
-CI runs typecheck, lint, test, build and `npm pack --dry-run` on Node 22, 22.19 (the minimum in `engines`) and 24 for every pull request and every push to `dev` and `main`. On Node 24 it also runs `npm run test:coverage` and uploads the report as an artifact; coverage is a report, not a gate. CodeQL scans the code on the same events.
+CI runs on every pull request and every push to `dev` and `main`:
+
+- `test`: typecheck, lint, test, build and `npm pack --dry-run` on Node 22, 22.19 (the minimum in `engines`) and 24. On Node 24 it also runs `npm run test:coverage` and uploads the report as an artifact; coverage is a report, not a gate.
+- `smoke`: packs the tarball, installs it into a temp prefix on Ubuntu, macOS and Windows, starts the installed `botticelli` over stdio and checks the tool list (`node scripts/smoke.mjs <bin>` runs the same check locally).
+- `test-os`: the offline suite on macOS and Windows.
+- `deps` (pull requests): dependency review fails on a moderate or worse advisory and on GPL-2.0, GPL-3.0 or AGPL-3.0 licenses.
+- `docs`: an offline link check over every Markdown file, actionlint over the workflows, and a dry run of the wiki sync.
+
+CodeQL scans the code on the same events. The OpenSSF Scorecard runs on every push to `dev` (and by hand) and publishes its result to the badge in the README. Every action in `.github/workflows/` is pinned to a full commit SHA with a version comment; Dependabot keeps them current.
 
 ## Branch model
 
@@ -62,6 +70,7 @@ Scopes:
 |---|---|
 | `core` | `src/core/`: `Ref` and the other shared types, errors |
 | `pinterest` | `src/sources/pinterest/` |
+| `arena` | `src/sources/arena/` (planned, M6) |
 | `pipeline` | `src/pipeline/` |
 | `library` | `src/library/` |
 | `cache` | `src/cache/` |
@@ -69,8 +78,13 @@ Scopes:
 | `docs` | `docs/`, README, CONTRIBUTING, ADRs |
 | `brand` | The visual identity and its assets |
 | `ci` | `.github/workflows/` and repo automation |
+| `deps` | Dependency updates (`dependencies` in `package.json`). Dependabot uses it |
+| `deps-dev` | Dev dependency updates. Dependabot uses it |
+| `release` | Version bumps and the release workflow |
 
-A new source adapter uses its id as scope (for example `arena`). Add it here in the same pull request.
+Pull request titles are linted by the `pr-title` workflow against these types and scopes: a scope is required, and the subject starts in lower case and has no full stop. The merge is a squash and uses the pull request title as the commit message, so the title is the commit.
+
+A new source adapter uses its id as scope (for example `arena`). Add the scope to the table above and to `.github/workflows/pr-title.yml` in a pull request that lands before the adapter's, because `pr-title` runs from the base branch and would reject the adapter's own pull request.
 
 Examples:
 
@@ -87,7 +101,7 @@ A change is done when all of these are true:
 - [ ] Tests at the public seam cover the behaviour. They failed first.
 - [ ] `npm run typecheck`, `npm run lint` and `npm test` exit 0.
 - [ ] The docs in `docs/` that describe the changed behaviour are updated. A built feature says `built (Mx)`. Planned work says `planned`.
-- [ ] `CHANGELOG.md` has an entry under `## [Unreleased]`.
+- [ ] `CHANGELOG.md` has an entry under `## [Unreleased]`. Dependabot pull requests are exempt from this rule and from `Closes #N`.
 - [ ] A decision gets an ADR in `docs/adr/` (see below).
 - [ ] The pull request names the issue (`Closes #N`) and lists the tests run.
 
@@ -115,7 +129,7 @@ Test the public seams, not internals:
 
 ## Adding a Source adapter
 
-Read [ADR 0001](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0001-source-adapters.md) and [Architecture](Architecture#the-source-interface) first. Then:
+Read [ADR 0001](ADR-0001-Source-Adapters) and [Architecture](Architecture#the-source-interface) first. Then:
 
 1. **Open an issue** for the adapter. Say which Capabilities it will have. Write an ADR if it makes a decision (for example how it authenticates).
 2. **Create `src/sources/<id>/`** with an `index.ts` that exports `create<Id>Source(options)` and its option types. Add the id to your scope list in this file.
@@ -158,7 +172,7 @@ A decision that is hard to reverse, or that others will ask about, gets an ADR i
 
 ## House style
 
-- **Vocabulary:** use the terms of [CONTEXT.md](https://github.com/vkmtx/botticelli/blob/dev/CONTEXT.md) exactly: Ref, Source, Capability, Collection (inside a source) vs Board (in your Library), Library, Sidecar, Handle, Sheet vs Moodboard, Pipeline, Repost, Endpoint registry, Candidate, Hunter, Health. A new term goes into CONTEXT.md and [docs/glossary.md](Glossary) in the same pull request.
+- **Vocabulary:** use the terms of [CONTEXT.md](Context) exactly: Ref, Source, Capability, Collection (inside a source) vs Board (in your Library), Library, Sidecar, Handle, Sheet vs Moodboard, Pipeline, Repost, Endpoint registry, Candidate, Hunter, Health. A new term goes into CONTEXT.md and [docs/glossary.md](Glossary) in the same pull request.
 - **TypeScript:** strict, ESM, `node:` prefixes, `.js` suffix in relative imports, `import type` for types.
 - **Comments:** explain why, not what. Keep them short.
 - **Docs:** plain English. Short sentences. Second person in guides. No marketing words, no emoji. Every page starts with a title and a status line: `built (Mx)` or `planned (Mx, #N)`. Describe as working only what exists in `src/`.
@@ -166,7 +180,7 @@ A decision that is hard to reverse, or that others will ask about, gets an ADR i
 
 ## Rules that never bend
 
-- **No native dependencies** ([ADR 0003](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0003-no-native-deps.md)). Images are decoded in pure JS. `playwright-core` is optional and loaded lazily.
+- **No native dependencies** ([ADR 0003](ADR-0003-No-Native-Deps)). Images are decoded in pure JS. `playwright-core` is optional and loaded lazily.
 - **No shell execution.** botticelli never runs a shell command.
 - **Downloads stay inside the Library** and only from allowed HTTPS CDN hosts.
 - **Secrets stay out.** Never commit cookies, tokens or `.env` files. Never put them in logs, errors, fixtures, issues or pull requests. If you leaked one, revoke it first, then tell the maintainer.
@@ -198,6 +212,14 @@ A change that touches the Library, the cache, downloads or a credential also get
 - Work lands on `dev` through pull requests. A release is a pull request from `dev` to `main`.
 - On the release pull request: move the `## [Unreleased]` entries of `CHANGELOG.md` under a new version heading with the date, and bump `version` in `package.json`.
 - After the merge, tag `main` as `vX.Y.Z` and push the tag. The `release` workflow checks that the tag matches `package.json`, runs typecheck, test and build, packs the tarball and creates the GitHub release with the notes from the matching `## [X.Y.Z]` section of `CHANGELOG.md`. It fails when that section is missing.
+- The release also attaches an SBOM (`botticelli.cdx.json`, CycloneDX) and a signed build provenance attestation for the tarball. Attestations exist from the first release after this change (v0.1.0 has none). Verify a download (replace `X.Y.Z`) with:
+
+  ```sh
+  # build provenance
+  gh attestation verify botticelli-X.Y.Z.tgz -R vkmtx/botticelli
+  # SBOM
+  gh attestation verify botticelli-X.Y.Z.tgz -R vkmtx/botticelli --predicate-type https://cyclonedx.org/bom
+  ```
 - Releases ship on GitHub only. Publishing to npm, if it ever happens, is done by the maintainer, who confirms it first.
 
 ## Questions

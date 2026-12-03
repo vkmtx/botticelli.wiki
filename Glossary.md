@@ -1,8 +1,8 @@
-<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
+<p align="center"><img src="assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
 
 # Glossary
 
-> **Status:** built terms are marked (built); a term for an unbuilt part says (planned). This page expands [CONTEXT.md](https://github.com/vkmtx/botticelli/blob/dev/CONTEXT.md). If the two disagree, CONTEXT.md wins.
+> **Status:** built terms are marked (built); a term for an unbuilt part says (planned). This page expands [CONTEXT.md](Context). If the two disagree, CONTEXT.md wins.
 
 ## In one minute
 
@@ -20,7 +20,7 @@ Example: a Pinterest pin becomes `{ source: "pinterest", key: "11287147253893314
 
 A place Refs come from: Pinterest, Are.na (planned). One adapter per Source in `src/sources/<id>/`.
 
-Example: `createPinterestSource()` returns the Pinterest Source.
+Example: `createPinterestSource()` returns the Pinterest Source. To add one, see [Writing a Source](Writing-A-Source).
 
 ### Capability (built)
 

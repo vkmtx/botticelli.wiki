@@ -1,8 +1,8 @@
-<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
+<p align="center"><img src="assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
 
 # Architecture
 
-![TAB. I — Architectura](https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/plates/tab-i-architectura.jpg)
+![TAB. I — Architectura](assets/plates/tab-i-architectura.jpg)
 
 > **Status:** the modules `core`, `sources/pinterest`, `pipeline`, `library`, `cache` and the MCP server `src/server/` are built (M0 to M3b). Boxes with a dashed border below are planned.
 
@@ -10,7 +10,7 @@
 
 Every source returns the same `Ref` shape. A source-agnostic pipeline filters, dedupes, colours and ranks the refs. A library saves the keepers to disk. A server puts an MCP tool in front of all of it, and wires in the cache. Pinterest has no public search API, so the Pinterest adapter is built to survive change: endpoints are data, and pins are found by shape.
 
-botticelli has one rule: the pipeline, the library and the server only ever see `Ref`s and `Source`s. Where a Ref came from does not matter after the adapter returns it ([ADR 0001](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0001-source-adapters.md)).
+botticelli has one rule: the pipeline, the library and the server only ever see `Ref`s and `Source`s. Where a Ref came from does not matter after the adapter returns it ([ADR 0001](ADR-0001-Source-Adapters)).
 
 ## Module map
 
@@ -52,7 +52,7 @@ flowchart LR
 
 The server wires the disk cache. Search pages are cached for 24 hours and thumbnails for 7 days ([Library and moodboards](Library-And-Moodboards#the-cache)). The Pinterest source itself does not use the cache. The Moodboard page is written by `src/library/moodboard.ts` and is part of the `library` module.
 
-Inside `src/server/`: `config.ts` reads `botticelli.config.json`, `handles.ts` keeps the Handles of one session, `context.ts` holds the shared state and the cached calls, `tools/read.ts` has the six read-only tools, `tools/library.ts` has `save` and `moodboard`, and `index.ts` is the stdio entry. The server only sees `Ref`s and `Source`s. It has no Pinterest-specific code.
+Inside `src/server/`: `config.ts` reads `botticelli.config.json`, `handles.ts` keeps the Handles of one session, `context.ts` holds the shared state and the cached calls, `tools/read.ts` has the six read-only tools, `tools/library.ts` has `save` and `moodboard`, `server.ts` builds the MCP server from a `ServerContext` (`createBotticelliServer`), and `index.ts` is the stdio entry and the composition root where Sources are registered ([Writing a Source](Writing-A-Source#register-the-source)). The server only sees `Ref`s and `Source`s. It has no Pinterest-specific code.
 
 ## The `Source` interface
 
@@ -89,7 +89,7 @@ A Capability is one of `search`, `related`, `collection`, `get`, `visualSearch`.
 { search: true, related: true, collection: true, get: true, visualSearch: false }
 ```
 
-`visualSearch` stays `false` until M5 shows the logged-in probe works ([ADR 0004](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0004-optional-login.md)). See [Sources](Sources) for the full table.
+`visualSearch` stays `false` until M5 shows the logged-in probe works ([ADR 0004](ADR-0004-Optional-Login)). See [Sources](Sources) for the full table.
 
 ### Errors
 
@@ -133,9 +133,9 @@ Every step is built. The `search` tool in `src/server/tools/read.ts` chains them
 
 ## The pipeline
 
-![TAB. II — Cribrum](https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/plates/tab-ii-cribrum.jpg)
+![TAB. II — Cribrum](assets/plates/tab-ii-cribrum.jpg)
 
-The Pipeline is source-agnostic. Every step is a pure function of its input. It works on thumbnails, never on originals ([ADR 0003](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0003-no-native-deps.md)).
+The Pipeline is source-agnostic. Every step is a pure function of its input. It works on thumbnails, never on originals ([ADR 0003](ADR-0003-No-Native-Deps)).
 
 | Step | Function | What it does |
 |---|---|---|
@@ -150,7 +150,7 @@ Filter order is: blocked domain, media, low-res, minimum width, orientation. The
 
 ## Pinterest resilience layers
 
-Pinterest has no public search API, so botticelli reads the same JSON resources the website uses ([ADR 0002](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0002-scraping-and-terms.md)). Those change without notice. Four layers deal with it. The first two are built.
+Pinterest has no public search API, so botticelli reads the same JSON resources the website uses ([ADR 0002](ADR-0002-Scraping-And-Terms)). Those change without notice. Four layers deal with it. The first two are built.
 
 ```mermaid
 flowchart TD
@@ -179,7 +179,7 @@ Details and the exact rules are in [Resilience](Resilience).
 A logged-out search for `brutalist poster typography` returns a pin object. Here is what happens to it.
 
 1. `extractRefs` finds the object because it has an `id` and an `images` entry on `i.pinimg.com`. It drops promoted pins and keeps the rest.
-2. `normalizePin` makes a `Ref`: `source: "pinterest"`, `imageUrl` from the largest image, `lowRes` if it is under 500 px wide, `sourceDomain` from the pin's `domain`. The id is anonymous (`e1_…`), so `key` is a hash of the image URL and `id` is absent.
+2. `toRef` in `src/sources/pinterest/extract.ts` makes a `Ref`: `source: "pinterest"`, `imageUrl` from the largest image, `lowRes` if it is under 500 px wide, `sourceDomain` from the pin's `domain`. The id is anonymous (`e1_…`), so `key` is a hash of the image URL and `id` is absent.
 3. `applyFilters` checks the domain against the blocked list, then media, low-res, width and orientation. A pin whose `sourceDomain` is `etsy.com` is dropped with the reason `blocked domain: etsy.com`.
 4. `fetchImage(url, 'thumb')` downloads a 236 px rendition. `decode` turns it into pixels.
 5. `dhash` gives a 16-character hash. `dedupe` compares it to the refs already kept. A hash within 6 bits is a Repost and is dropped, with a pointer to the ref it copies.
@@ -190,12 +190,12 @@ A runnable version of steps 4 to 7 is in [Getting started](Getting-Started#worke
 
 ## Troubleshooting / FAQ
 
-**Why one `Ref` shape for every source?** So the pipeline, library and server never need to know the source. A source-specific field that does not fit stays out until a second source needs it ([ADR 0001](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0001-source-adapters.md)).
+**Why one `Ref` shape for every source?** So the pipeline, library and server never need to know the source. A source-specific field that does not fit stays out until a second source needs it ([ADR 0001](ADR-0001-Source-Adapters)).
 
-**Why no `sharp` or `canvas`?** They are native modules and break across Node versions and platforms. Thumbnails are small, so pure JS is fast enough ([ADR 0003](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0003-no-native-deps.md)).
+**Why no `sharp` or `canvas`?** They are native modules and break across Node versions and platforms. Thumbnails are small, so pure JS is fast enough ([ADR 0003](ADR-0003-No-Native-Deps)).
 
 **Why does the pipeline use thumbnails?** A 236 px thumbnail is enough for a dhash, a palette and a sheet cell. It keeps memory and time low.
 
 **Can a Source skip `related`?** Yes. Leave the method out. The tool answers with a clear error that names the Source and the Capability.
 
-**Where do I add a new Source?** In `src/sources/<id>/`. See [CONTRIBUTING.md](Contributing#adding-a-source-adapter).
+**Where do I add a new Source?** In `src/sources/<id>/`. See [Writing a Source](Writing-A-Source) and [CONTRIBUTING.md](Contributing#adding-a-source-adapter).

@@ -1,4 +1,6 @@
-<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/brand/emblem.jpg" width="420" alt="botticelli emblem: a scallop shell whose ribs are picture strips"></p>
+**English** · [Português](Home-pt-BR)
+
+<p align="center"><img src="assets/brand/emblem.jpg" width="420" alt="botticelli emblem: a scallop shell whose ribs are picture strips"></p>
 
 <h1 align="center">botticelli</h1>
 
@@ -6,22 +8,33 @@
 
 botticelli is a visual reference engine for AI agents, delivered as an MCP server. An agent searches Pinterest (Are.na is next), drops the noise (template shops, low-res thumbnails, reposts), sees the survivors on one numbered contact sheet, saves the picks with their origin and palette, and builds a moodboard.
 
-> **Status:** under construction. The Pinterest adapter, the pipeline, the library and the MCP server (eight tools) work and are tested. The hunter and the `health` tool are the next milestone. See the [Roadmap](Roadmap).
+## v0.1.0 is out
 
-## Start here
+Three lines install it. You need Node 22.19 or newer.
 
-| If you want to… | Read |
-|---|---|
-| Understand what it is and how the parts fit | [Architecture](Architecture) |
-| Run it from source | [Getting started](Getting-Started) |
-| See every tool the agent gets | [Tools](Tools) |
-| Know what each source can do, logged in or out | [Sources](Sources) |
-| Find where saved images go, and how moodboards work | [Library and moodboards](Library-And-Moodboards) |
-| Know why it keeps working when Pinterest changes | [Resilience](Resilience) |
-| Tune it | [Configuration](Configuration) |
-| Use your own Pinterest login (planned, M5) | [Login](Login) |
-| Check what is sent where | [Privacy and terms](Privacy-And-Terms) |
-| Look up a word | [Glossary](Glossary) |
-| Contribute | [Contributing](Contributing) |
+```sh
+curl -fLO https://github.com/vkmtx/botticelli/releases/download/v0.1.0/botticelli-0.1.0.tgz
+npm install -g ./botticelli-0.1.0.tgz
+claude mcp add -s project botticelli -- botticelli
+```
 
-<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/plates/roadmap.jpg" width="760" alt="Charta Itineris: the roadmap as a Renaissance star chart, with milestones as medallions on the zodiac band"></p>
+The full steps, Windows included, are in [Install](Install). The npm package is not published yet.
+
+> **Status:** the Pinterest adapter, the pipeline, the library and the MCP server (eight tools) work and are tested. The hunter and the `health` tool are the next milestone. See the [Roadmap](Roadmap).
+
+<p align="center"><img src="assets/examples/sheet.jpg" width="760" alt="A contact sheet: search results as numbered thumbnails in one grid"></p>
+
+<p align="center"><sub>A real contact sheet. The agent looks at this one image, then picks by number.</sub></p>
+
+## Start here, by role
+
+| You are… | Start with | Then |
+|---|---|---|
+| **Using it** | [Install](Install), then [Getting started](Getting-Started) | [Tools](Tools), [Recipes](Recipes), [FAQ](FAQ), [Troubleshooting](Troubleshooting) |
+| **Understanding it** | [Sources](Sources) and [Library and moodboards](Library-And-Moodboards) | [Configuration](Configuration), [Login](Login), [Resilience](Resilience), [Privacy and terms](Privacy-And-Terms), [Glossary](Glossary) |
+| **Contributing** | [Architecture](Architecture) and [Contributing](Contributing) | [Writing a Source](Writing-A-Source), [Decisions](Decisions), [Releasing](Releasing) |
+
+Also: [Roadmap](Roadmap), [Changelog](Changelog), [Security](Security), [Support](Support), [Visual identity](Brand), [Code of conduct](Code-Of-Conduct) and the domain terms in [CONTEXT](Context). The reasons behind big choices are in [Decisions](Decisions).
+
+<p align="center"><img src="assets/plates/roadmap.jpg" width="760" alt="Charta Itineris: the roadmap as a Renaissance star chart, with milestones as medallions on the zodiac band"></p>
+

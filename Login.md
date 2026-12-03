@@ -1,8 +1,8 @@
-<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
+<p align="center"><img src="assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
 
 # Login
 
-> **Status:** planned (M5, #6). This describes the design from [ADR 0004](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0004-optional-login.md). Names may change. Nothing here exists in `src/` yet.
+> **Status:** planned (M5, #6). This describes the design from [ADR 0004](ADR-0004-Optional-Login). Names may change. Nothing here exists in `src/` yet.
 
 ## In one minute
 

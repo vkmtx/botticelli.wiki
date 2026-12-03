@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
+<p align="center"><img src="assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
 
 # Visual identity
 
@@ -19,7 +19,7 @@ Renaissance star charts with Greek myth for the hero art, and hand-coloured scie
 
 ## Palette — *Pigmenta*
 
-![swatches](https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/brand/swatches.png)
+![swatches](assets/brand/swatches.png)
 
 | Name | Hex | Use |
 |---|---|---|

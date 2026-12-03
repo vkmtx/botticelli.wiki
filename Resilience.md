@@ -1,8 +1,8 @@
-<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
+<p align="center"><img src="assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
 
 # Resilience
 
-![TAB. III — Resilientia](https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/plates/tab-iii-resilientia.jpg)
+![TAB. III — Resilientia](assets/plates/tab-iii-resilientia.jpg)
 
 > **Status:** endpoint registry, failover, shape-based extraction and timeouts are built (M1). The Hunter and `health` are planned (M4, #5).
 
@@ -87,7 +87,7 @@ Before failover, the transport retries `429` and `5xx` answers twice, waiting 1 
 
 - Promoted pins (ads) are dropped.
 - Typed objects that are not pins (stories, boards, users) are skipped, and their inner pins are not results.
-- The best image is the first of `orig`, `736x`, `564x`, `474x`, `236x`.
+- The best image is the first of `orig`, `736x`, `564x`, `474x`, `236x`. With none of those, it takes the widest rendition that has a usable URL.
 - The extractor also returns `raw`, the count of items on the page, even those skipped. Paging stops on `raw`, not on how many Refs survived, so a page made only of ads does not look like the end of the feed.
 - Videos: it prefers a 720p MP4 and derives a single-file rendition from an HLS URL when it can.
 - Long hashtag walls in descriptions are cut to the prose plus the first five tags.
@@ -116,7 +116,7 @@ Set `BOTTICELLI_TIMEOUT_MS` to a positive number. Zero or a non-number falls bac
 
 **The Hunter** runs when every Candidate of a Capability fails.
 
-1. It opens headless Chromium with `playwright-core`, using an installed Chrome (`channel: 'chrome'`) or the Playwright cache. It never downloads a browser on install ([ADR 0003](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0003-no-native-deps.md)). `playwright-core` is an optional dependency.
+1. It opens headless Chromium with `playwright-core`, using an installed Chrome (`channel: 'chrome'`) or the Playwright cache. It never downloads a browser on install ([ADR 0003](ADR-0003-No-Native-Deps)). `playwright-core` is an optional dependency.
 2. It loads the equivalent page of the real site.
 3. It captures the `/resource/*/get/` responses that contain `pinimg`.
 4. It extracts `resource`, `X-Pinterest-PWS-Handler`, `source_url` and `options`, and replaces the known values (`pin`, `query`, `board_id`) with placeholders.
@@ -138,4 +138,4 @@ The planned acceptance test for M4: point the registry at a dead endpoint, run `
 
 **Why did `related` use the second Candidate?** The first failed, and the second answered. That is failover.
 
-**`Network error reaching www.pinterest.com (if pinterest.com is blocked on your network, set BOTTICELLI_PROXY)`.** The host is blocked or down. Failover does not apply. Use a proxy.
+**`Network error reaching www.pinterest.com: <reason> (if pinterest.com is blocked on your network, set BOTTICELLI_PROXY)`.** The host is blocked or down. Failover does not apply. Use a proxy.

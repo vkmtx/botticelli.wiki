@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/vkmtx/botticelli/dev/docs/assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
+<p align="center"><img src="assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
 
 # Sources
 
@@ -9,6 +9,32 @@
 Pinterest works today without a login: search, related (one hop), boards and pin details. Visual search and chained related need a login (planned). Are.na is planned and needs a token. Run `capabilities()` on a source to see what it can do right now.
 
 A Source is a place Refs come from. Each Source reports what it can do through `capabilities()`. A Capability can depend on login.
+
+## Capability matrix
+
+What each method of the `Source` interface is, whether an adapter must have it, what the Pinterest adapter reports today, and which MCP tool uses it. The code is in `src/sources/types.ts` and `src/sources/pinterest/pinterest.ts`.
+
+| Method | Capability | Required | Pinterest today | Used by |
+|---|---|---|---|---|
+| `search` | `search` | yes | `true` | `search` |
+| `related` | `related` | no | `true` (one hop, real pin ids only) | `related` |
+| `collection` | `collection` | no | `true` (public boards) | `collection` |
+| `get` | `get` | no | `true` (real pin ids only) | `get`, and `look`, `save` and `palette` to resolve a URL or id |
+| `visualSearch` | `visualSearch` | no | `false`. The method does not exist on the object | no tool yet (`visual_search` is planned, M5) |
+| `fetchImage` | none | yes | always available. `*.pinimg.com` only | every tool that shows or saves an image |
+
+`fetchVideo` is an extra method of the Pinterest source only. It is not part of `Source`.
+
+## Where the defaults come from
+
+Two layers set how many refs a call returns, and they are not the same number.
+
+| Layer | `search` | `related` | `collection` | Set in |
+|---|---|---|---|---|
+| The Pinterest adapter, when you call it from code without `limit` | 20 | 20 | 25 | `DEFAULT_LIMIT` in `src/sources/pinterest/pinterest.ts` |
+| The MCP tools, when the tool call has no `limit` | 24 | 24 | 24 | `search.limit` in [`botticelli.config.json`](Configuration#project-config-file-botticelliconfigjson), default 24 |
+
+The MCP tools always pass a `limit` to the adapter, so the adapter's 20 and 25 never apply through the server. They apply to a script that calls `createPinterestSource()` directly. An explicit `limit` wins in both layers. The tools accept 1 to 100.
 
 ## Capabilities
 
@@ -22,7 +48,7 @@ A Source is a place Refs come from. Each Source reports what it can do through `
 
 What was measured on 2026-12-02, from the plan and the ADRs:
 
-- Logged-out search never returns a real pin id. It returns anonymous `e1_…` ids that cannot be looked up again.
+- Logged-out search, board and related results carry no real pin id (seen in live captures on 2026-12-02). So `get` and `related` on a Handle from those results are refused with "… is not a pin". Pass a pin link (`pinterest.com/pin/<id>/`), a `pin.it` link or the numeric id instead. Chaining `related` from search results needs login (M5).
 - `RelatedPinFeedResource` works logged out. `RelatedModulesResource` needs a login.
 - `VisualSearchFlashlightUnifiedResource` answers 401 logged out.
 - The Are.na v3 API answers 401 without a token.
@@ -30,7 +56,7 @@ What was measured on 2026-12-02, from the plan and the ADRs:
 
 ## Pinterest
 
-Built in M1. It reads the JSON resources of `www.pinterest.com` with no browser and no login ([ADR 0002](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0002-scraping-and-terms.md)).
+Built in M1. It reads the JSON resources of `www.pinterest.com` with no browser and no login ([ADR 0002](ADR-0002-Scraping-And-Terms)).
 
 ### What you can pass in
 
@@ -38,7 +64,7 @@ Built in M1. It reads the JSON resources of `www.pinterest.com` with no browser 
 |---|---|
 | Pin (`related`, `get`) | A numeric id. A `pinterest.<tld>/pin/<id>/` URL on any regional Pinterest domain. A `pin.it` short link |
 | Board (`collection`) | `https://www.pinterest.com/<user>/<board>/`, or `<user>/<board>` |
-| Anonymous id | `e1_…` ids from logged-out search are refused with a `CapabilityError` that says what to do |
+| Anonymous id | An `e1_…` id, when one shows up, is refused with a `CapabilityError` that says what to do. Results with no id at all are refused with "… is not a pin" |
 
 A pin URL may carry a slug before the id (`/pin/<slug>--<id>`). The id is extracted.
 
@@ -52,7 +78,7 @@ The adapter follows a short link by hand, one hop at a time: `pin.it`, then Pint
 
 A cursor that does not come from this source is refused. A call with a cursor only tries the first endpoint Candidate, because a bookmark belongs to the resource that issued it ([Resilience](Resilience#failover-rules)).
 
-One call reads at most 12 pages. The default `limit` is 20 for `search` and `related`, and 25 for `collection`. Ads (promoted pins) are dropped.
+One call reads at most 12 pages. When the adapter is called from code without a `limit`, the default is 20 for `search` and `related`, and 25 for `collection`. The MCP tools use `search.limit` instead ([Where the defaults come from](#where-the-defaults-come-from)). Ads (promoted pins) are dropped.
 
 ### Image sizes
 
@@ -65,7 +91,7 @@ One call reads at most 12 pages. The default `limit` is 20 for `search` and `rel
 | `large` | `736x`, `originals` |
 | `original` | `originals` |
 
-If none of the renditions answers, it tries the URL you gave. Resized renditions are always JPEG, so a PNG, GIF or WebP original is requested as `.jpg` at those sizes ([ADR 0003](https://github.com/vkmtx/botticelli/blob/dev/docs/adr/0003-no-native-deps.md)). The answer must have an `image/*` content type.
+If none of the renditions answers, it tries the URL you gave. Resized renditions are always JPEG, so a PNG, GIF or WebP original is requested as `.jpg` at those sizes ([ADR 0003](ADR-0003-No-Native-Deps)). The answer must have an `image/*` content type.
 
 Limits:
 
@@ -102,7 +128,7 @@ A client for the Are.na v3 API with a token: search, channels (the `collection` 
 
 ## Adding a Source
 
-See [CONTRIBUTING.md](Contributing#adding-a-source-adapter).
+See [Writing a Source](Writing-A-Source) for the step-by-step guide, and [CONTRIBUTING.md](Contributing#adding-a-source-adapter) for the rules of a pull request.
 
 ## Worked example: reading capabilities
 
