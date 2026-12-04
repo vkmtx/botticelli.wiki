@@ -20,13 +20,13 @@ Encontre a sua pergunta em Instalação, Uso, Library, Pinterest e termos ou Pri
 
 **O agente não lista o botticelli.** Reinicie o agente e confirme que `botticelli` roda em um terminal ([Solução de problemas](Troubleshooting-pt-BR#o-agente-não-lista-o-botticelli)).
 
-**Onde o servidor procura `botticelli.config.json` e `refs/`?** Na pasta em que ele inicia. Ele não procura nas pastas acima ([Instalação](Install-pt-BR#onde-o-servidor-inicia-importa), [Configuration](Configuration#troubleshooting--faq)).
+**Onde o servidor procura `botticelli.config.json` e `refs/`?** Na pasta em que ele inicia. Ele não procura nas pastas acima ([Instalação](Install-pt-BR#onde-o-servidor-inicia-importa), [Configuration](Configuration-pt-BR#solução-de-problemas--faq)).
 
-**Mudei o `botticelli.config.json` e nada aconteceu.** O servidor lê o arquivo uma vez, na partida. Reinicie o servidor ([Configuration](Configuration#troubleshooting--faq)).
+**Mudei o `botticelli.config.json` e nada aconteceu.** O servidor lê o arquivo uma vez, na partida. Reinicie o servidor ([Configuration](Configuration-pt-BR#solução-de-problemas--faq)).
 
 **Como eu desinstalo?** `npm uninstall -g botticelli`, e depois remova a entrada das configurações do seu cliente. A sua Library não é tocada ([Instalação](Install-pt-BR#desinstalação)).
 
-**Por que eu precisaria de um proxy, e como configuro um?** Só se o Pinterest estiver bloqueado na sua rede. Defina `BOTTICELLI_PROXY` (ou `HTTPS_PROXY`). `BOTTICELLI_PROXY` tem prioridade ([Configuration](Configuration#environment-variables-built)).
+**Por que eu precisaria de um proxy, e como configuro um?** Só se o Pinterest estiver bloqueado na sua rede. Defina `BOTTICELLI_PROXY` (ou `HTTPS_PROXY`). `BOTTICELLI_PROXY` tem prioridade ([Configuration](Configuration-pt-BR#variáveis-de-ambiente-prontas)).
 
 ## Uso
 
@@ -46,51 +46,51 @@ Encontre a sua pergunta em Instalação, Uso, Library, Pinterest e termos ou Pri
 
 **O `visual_search` vem aí?** Só se o teste com login funcionar. Ele não foi construído ([Tools](Tools-pt-BR#visual_search)).
 
-**O que limita o fato de o Pinterest estar sem login?** Funcionam: `related` de um salto a partir de um pin que você cola, boards públicos, detalhes de pin e busca. Boards privados e busca visual exigem login, que está planejado ([Sources](Sources#capabilities)).
+**O que limita o fato de o Pinterest estar sem login?** Funcionam: `related` de um salto a partir de um pin que você cola, boards públicos, detalhes de pin e busca. Boards privados e busca visual exigem login, que está planejado ([Sources](Sources-pt-BR#capabilities)).
 
 ## Library
 
-**Para onde vão as imagens que eu salvo?** Para `refs/<board>/`, na pasta em que o servidor iniciou, ou na pasta indicada em `library` no arquivo de config ([Library and moodboards](Library-And-Moodboards#layout-on-disk)).
+**Para onde vão as imagens que eu salvo?** Para `refs/<board>/`, na pasta em que o servidor iniciou, ou na pasta indicada em `library` no arquivo de config ([Library and moodboards](Library-And-Moodboards-pt-BR#estrutura-em-disco)).
 
-**O que é um Sidecar?** O arquivo `.json` ao lado de cada imagem salva. Ele registra de onde a imagem veio, a paleta e o dhash ([Library and moodboards](Library-And-Moodboards#sidecar-fields)).
+**O que é um Sidecar?** O arquivo `.json` ao lado de cada imagem salva. Ele registra de onde a imagem veio, a paleta e o dhash ([Library and moodboards](Library-And-Moodboards-pt-BR#campos-do-sidecar)).
 
 **Qual é a diferença entre uma Collection e um Board?** Uma Collection é um grupo dentro de uma Source, como um board do Pinterest. Um Board é uma pasta de Refs salvas na sua Library ([Glossary](Glossary)).
 
-**Um arquivo tem o sufixo `-2`.** O primeiro nome já estava em uso. Nada é sobrescrito, nunca ([Library and moodboards](Library-And-Moodboards#troubleshooting--faq)).
+**Um arquivo tem o sufixo `-2`.** O primeiro nome já estava em uso. Nada é sobrescrito, nunca ([Library and moodboards](Library-And-Moodboards-pt-BR#solução-de-problemas--faq)).
 
 **Posso colocar a Library no git?** Pode. Mantenha os Sidecars junto das imagens, porque eles guardam o crédito.
 
-**Posso mover ou renomear a pasta de um Board?** Não faça isso. O `index.json` lista o Board pelo nome ([Library and moodboards](Library-And-Moodboards#troubleshooting--faq)).
+**Posso mover ou renomear a pasta de um Board?** Não faça isso. O `index.json` lista o Board pelo nome ([Library and moodboards](Library-And-Moodboards-pt-BR#solução-de-problemas--faq)).
 
-**O `save` sobrescreve arquivos ou deixa arquivos pela metade?** Não. Ele nunca sobrescreve, nunca escreve fora da Library e desfaz um save que falhou ([Library and moodboards](Library-And-Moodboards#path-confinement-and-safety)).
+**O `save` sobrescreve arquivos ou deixa arquivos pela metade?** Não. Ele nunca sobrescreve, nunca escreve fora da Library e desfaz um save que falhou ([Library and moodboards](Library-And-Moodboards-pt-BR#confinamento-de-caminho-e-segurança)).
 
-**Onde fica o meu cache, e é seguro apagar?** Em `~/.cache/botticelli`, ou em `BOTTICELLI_CACHE_DIR`. Sim, é seguro. Ele guarda no máximo 200 MB ([Configuration](Configuration#troubleshooting--faq)).
+**Onde fica o meu cache, e é seguro apagar?** Em `~/.cache/botticelli`, ou em `BOTTICELLI_CACHE_DIR`. Sim, é seguro. Ele guarda no máximo 200 MB ([Configuration](Configuration-pt-BR#solução-de-problemas--faq)).
 
-**Posso compartilhar a página do Moodboard?** Pode. É HTML simples que referencia as imagens pelo nome do arquivo. Compartilhe a pasta inteira do Board. Dê crédito aos criadores ([Library and moodboards](Library-And-Moodboards#moodboards)).
+**Posso compartilhar a página do Moodboard?** Pode. É HTML simples que referencia as imagens pelo nome do arquivo. Compartilhe a pasta inteira do Board. Dê crédito aos criadores ([Library and moodboards](Library-And-Moodboards-pt-BR#moodboards)).
 
 ## Pinterest e termos
 
-**O botticelli é afiliado ao Pinterest?** Não. É um projeto open source independente ([Privacy and terms](Privacy-And-Terms)).
+**O botticelli é afiliado ao Pinterest?** Não. É um projeto open source independente ([Privacy and terms](Privacy-And-Terms-pt-BR)).
 
-**Ele usa a API oficial do Pinterest?** Não. A API oficial não tem busca por palavra-chave para apps de terceiros, então o botticelli lê os mesmos recursos web que o site do Pinterest lê. Isso vai contra o espírito dos termos do Pinterest. Você usa por sua conta e risco ([Privacy and terms](Privacy-And-Terms#terms-of-service)).
+**Ele usa a API oficial do Pinterest?** Não. A API oficial não tem busca por palavra-chave para apps de terceiros, então o botticelli lê os mesmos recursos web que o site do Pinterest lê. Isso vai contra o espírito dos termos do Pinterest. Você usa por sua conta e risco ([Privacy and terms](Privacy-And-Terms-pt-BR#termos-de-serviço)).
 
-**O Pinterest vai me banir?** O uso anônimo não causou bloqueio nos testes. Isso não é garantia. Uma sessão com login pode restringir a conta, e é por isso que o login é opcional e pede uma conta secundária ([Login](Login)).
+**O Pinterest vai me banir?** O uso anônimo não causou bloqueio nos testes. Isso não é garantia. Uma sessão com login pode restringir a conta, e é por isso que o login é opcional e pede uma conta secundária ([Login](Login-pt-BR)).
 
-**Preciso fazer login?** Não ([Login](Login#troubleshooting--faq)).
+**Preciso fazer login?** Não ([Login](Login-pt-BR#solução-de-problemas--faq)).
 
-**Posso usar as imagens no meu produto?** Não do jeito que estão. São referências. Peça permissão ao criador ([Privacy and terms](Privacy-And-Terms#troubleshooting--faq)).
+**Posso usar as imagens no meu produto?** Não do jeito que estão. São referências. Peça permissão ao criador ([Privacy and terms](Privacy-And-Terms-pt-BR#solução-de-problemas--faq)).
 
 **O Pinterest mudou e nada funciona.** Veja [Solução de problemas](Troubleshooting-pt-BR#o-pinterest-mudou-alguma-coisa).
 
 ## Privacidade
 
-**O botticelli envia as minhas queries para algum lugar além do Pinterest?** Não. Ele só fala com `www.pinterest.com`, `pin.it` e `*.pinimg.com` ([Privacy and terms](Privacy-And-Terms#what-is-sent-where)).
+**O botticelli envia as minhas queries para algum lugar além do Pinterest?** Não. Ele só fala com `www.pinterest.com`, `pin.it` e `*.pinimg.com` ([Privacy and terms](Privacy-And-Terms-pt-BR#o-que-é-enviado-para-onde)).
 
-**Existe telemetria?** Nenhuma ([Privacy and terms](Privacy-And-Terms#telemetry)).
+**Existe telemetria?** Nenhuma ([Privacy and terms](Privacy-And-Terms-pt-BR#telemetria)).
 
 **Ele guarda a minha senha do Pinterest?** Não. Ele nunca pede uma.
 
-**O que ele guarda, e onde?** A sua Library, o arquivo de config opcional, os endpoints aprendidos em `~/.config/botticelli/endpoints.json` e o cache. Nada além disso ([Privacy and terms](Privacy-And-Terms#what-is-stored-and-where)).
+**O que ele guarda, e onde?** A sua Library, o arquivo de config opcional, os endpoints aprendidos em `~/.config/botticelli/endpoints.json` e o cache. Nada além disso ([Privacy and terms](Privacy-And-Terms-pt-BR#o-que-é-guardado-e-onde)).
 
 **O Moodboard chama outro serviço?** O seu navegador pede duas fontes ao Google Fonts quando você abre a página. O servidor não. Sem internet, a página usa Georgia.
 

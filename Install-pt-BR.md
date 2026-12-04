@@ -13,7 +13,7 @@ Você precisa do Node 22.19 ou mais novo. Baixe o arquivo da release, instale co
 ## Requisitos
 
 - Node.js `22.19.0` ou mais novo. Confira com `node --version`. O CI roda Node 22 e 24.
-- Acesso de rede a `www.pinterest.com`, `pin.it` e `*.pinimg.com`. Nenhum outro endereço é contatado ([Privacidade e termos](Privacy-And-Terms#what-is-sent-where)).
+- Acesso de rede a `www.pinterest.com`, `pin.it` e `*.pinimg.com`. Nenhum outro endereço é contatado ([Privacidade e termos](Privacy-And-Terms-pt-BR#o-que-é-enviado-para-onde)).
 
 ## Instale o servidor
 
@@ -76,7 +76,7 @@ As diferenças são o arquivo onde ela vai, o nome da chave em alguns clientes e
 
 ## Onde o servidor inicia importa
 
-O servidor usa a pasta em que ele é iniciado. Essa pasta guarda a sua Library (a biblioteca de imagens salvas, `refs/`) e o seu `botticelli.config.json` opcional ([Configuração](Configuration#project-config-file-botticelliconfigjson)). O servidor não procura nas pastas acima.
+O servidor usa a pasta em que ele é iniciado. Essa pasta guarda a sua Library (a biblioteca de imagens salvas, `refs/`) e o seu `botticelli.config.json` opcional ([Configuração](Configuration-pt-BR#arquivo-de-configuração-do-projeto-botticelliconfigjson)). O servidor não procura nas pastas acima.
 
 | Cliente | Inicia o servidor em | O que fazer |
 |---|---|---|
@@ -100,7 +100,7 @@ Para um cliente sem configuração de diretório de trabalho, rode o servidor po
 
 No Windows, use `"command": "cmd"` e `"args": ["/c", "cd /d C:\\path\\to\\project && botticelli"]`.
 
-Sem nada disso, a Library vai parar em `refs/`, dentro da pasta que o cliente escolher. Essa pode ser uma pasta onde você não tem permissão de escrita, e aí o `save` falha com um erro de permissão. Para manter a Library num lugar fixo, coloque um `botticelli.config.json` com um caminho absoluto em `library` na pasta para a qual o wrapper troca ([Configuração](Configuration#project-config-file-botticelliconfigjson)).
+Sem nada disso, a Library vai parar em `refs/`, dentro da pasta que o cliente escolher. Essa pode ser uma pasta onde você não tem permissão de escrita, e aí o `save` falha com um erro de permissão. Para manter a Library num lugar fixo, coloque um `botticelli.config.json` com um caminho absoluto em `library` na pasta para a qual o wrapper troca ([Configuração](Configuration-pt-BR#arquivo-de-configuração-do-projeto-botticelliconfigjson)).
 
 
 ## Claude Code

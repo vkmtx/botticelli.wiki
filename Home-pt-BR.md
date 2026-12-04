@@ -45,10 +45,10 @@ Veja o [roteiro](Roadmap) para o quadro completo.
 
 Comece em [docs/README.md](Home-pt-BR). Os guias:
 
-- [Primeiros passos](Getting-Started-pt-BR) e [Arquitetura](Architecture)
-- [Ferramentas](Tools-pt-BR), [Fontes](Sources) e [Biblioteca e moodboards](Library-And-Moodboards)
-- [Resiliência](Resilience), [Login](Login) e [Configuração](Configuration)
-- [Privacidade e termos](Privacy-And-Terms), [Glossário](Glossary) e [Roteiro](Roadmap)
+- [Primeiros passos](Getting-Started-pt-BR) e [Arquitetura](Architecture-pt-BR)
+- [Ferramentas](Tools-pt-BR), [Fontes](Sources-pt-BR) e [Biblioteca e moodboards](Library-And-Moodboards-pt-BR)
+- [Resiliência](Resilience-pt-BR), [Login](Login-pt-BR) e [Configuração](Configuration-pt-BR)
+- [Privacidade e termos](Privacy-And-Terms-pt-BR), [Glossário](Glossary) e [Roteiro](Roadmap)
 
 Os mesmos guias estão espelhados na [wiki](https://github.com/vkmtx/botticelli/wiki).
 

@@ -1,3 +1,5 @@
+**English** · [Português](Privacy-And-Terms-pt-BR)
+
 <p align="center"><img src="assets/brand/mark-transparent.png" width="72" alt="botticelli"></p>
 
 # Privacy and terms

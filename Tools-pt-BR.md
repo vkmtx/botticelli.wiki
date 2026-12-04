@@ -37,7 +37,7 @@ Esta é a Sheet que o `search` devolveu para `brutalist poster typography`. O n�
 | [`save`](#save) | Keep | Baixa Refs para um Board da Library | **Sim**, dentro da Library | nada |
 | [`moodboard`](#moodboard) | Keep | Escreve a página de Moodboard de um Board | **Sim**, um arquivo na Library | um Board salvo |
 
-"Não (só cache)" quer dizer que a ferramenta lê da rede e guarda páginas e miniaturas no cache em disco (`~/.cache/botticelli`, veja [Biblioteca e moodboards](Library-And-Moodboards#the-cache)). Ela nunca escreve no seu projeto. Só `save` e `moodboard` escrevem lá, e apenas dentro da pasta da Library.
+"Não (só cache)" quer dizer que a ferramenta lê da rede e guarda páginas e miniaturas no cache em disco (`~/.cache/botticelli`, veja [Biblioteca e moodboards](Library-And-Moodboards-pt-BR#o-cache)). Ela nunca escreve no seu projeto. Só `save` e `moodboard` escrevem lá, e apenas dentro da pasta da Library.
 
 Todo resultado é texto JSON. Uma ferramenta que desenha uma Sheet acrescenta uma imagem JPEG depois do texto. Uma chamada que falha volta com `isError` marcado e só a mensagem. Ela nunca traz stack trace nem cabeçalhos da requisição. As mensagens estão listadas em [Solução de problemas](Troubleshooting-pt-BR).
 
@@ -77,7 +77,7 @@ Busca na Source, filtra, remove Reposts, ranqueia e numera as Refs `#1…#n`. Co
 |---|---|---|---|
 | `query` | string | obrigatório | Sem espaços nas pontas, pelo menos 1 caractere |
 | `sources` | string[] | toda Source com `search` | Hoje só `pinterest`. Um id desconhecido é recusado |
-| `limit` | inteiro de 1 a 100 | `search.limit` do [`botticelli.config.json`](Configuration#project-config-file-botticelliconfigjson), senão 24 | Quantas Refs pedir à Source, e o máximo a devolver |
+| `limit` | inteiro de 1 a 100 | `search.limit` do [`botticelli.config.json`](Configuration-pt-BR#arquivo-de-configuração-do-projeto-botticelliconfigjson), senão 24 | Quantas Refs pedir à Source, e o máximo a devolver |
 | `cursor` | string | nenhum | O `next` de um resultado anterior da mesma busca |
 | `filters.minWidth` | inteiro maior que 0 | nenhum | Descarta Refs com largura conhecida abaixo disto |
 | `filters.orientation` | `any`, `portrait`, `landscape`, `square` | `any` | Quadrado é uma razão largura/altura a até 10% de 1 |
@@ -180,7 +180,7 @@ Uma busca cujos filtros removem todas as Refs devolve `"refs": []` e os motivos 
 | `Unknown source "arena"` | `sources` cita uma Source que não está instalada |
 | `` Not a cursor from this source. Pass `next` back unchanged. `` | O `cursor` foi editado, ou veio de outro lugar |
 | `MCP error -32602: Input validation error: Invalid arguments for tool search: Too big: expected number to be <=100 at limit` | Um parâmetro está fora do intervalo (aqui `limit: 500`) |
-| `Pinterest search failed on every known endpoint: …` | O Pinterest recusou ou mudou. Veja [Resiliência](Resilience) |
+| `Pinterest search failed on every known endpoint: …` | O Pinterest recusou ou mudou. Veja [Resiliência](Resilience-pt-BR) |
 | `Network error reaching www.pinterest.com: …` | Sem conexão. Veja [Solução de problemas](Troubleshooting-pt-BR#erros-de-rede) |
 
 ### `related`
@@ -191,6 +191,7 @@ Mais Refs parecidas com um pin, na ordem do próprio Pinterest (sem ranking). **
 |---|---|---|---|
 | `ref` | string | obrigatório | Um Handle, uma URL de pin, um link `pin.it` ou um id numérico de pin. Precisa ser um pin de verdade |
 | `limit` | inteiro de 1 a 100 | `search.limit`, senão 24 | |
+| `cursor` | string | nenhum | O `next` de um resultado anterior do `related` para a mesma ref |
 | `sheet` | booleano | `false` | Devolve também uma Sheet numerada |
 
 Requisição. O Handle `p:7dd2` é o pin que o `get` devolveu na mesma sessão (veja [`get`](#get)):
@@ -263,7 +264,7 @@ Resultado, cortado:
 }
 ```
 
-As Refs são numeradas a partir de `#1` e não trazem id de pin, então o `related` dá um salto só: você não consegue encadeá-lo a partir dos próprios resultados. O `related` não tem o parâmetro `cursor`. O `next` é devolvido só a título de informação.
+As Refs são numeradas a partir de `#1` e não trazem id de pin, então o `related` dá um salto só: você não consegue encadeá-lo a partir dos próprios resultados. Passe o `next` como `cursor`, com a mesma ref, para receber a próxima página. Dê essa ref pelo handle estável (`p:3f9a`) ou pela URL: esta chamada renumerou os `#n`.
 
 **Erros:** os erros de pin em [`get`](#get), mais os erros de filtro e de rede do `search`. Um Handle vindo de um resultado de busca dá `"954b3b786d8ea51f" is not a pin. Pass a numeric pin id, a pinterest.com/pin/<id>/ link or a pin.it short link.`
 
@@ -275,6 +276,7 @@ As Refs dentro de um board do Pinterest, a partir da URL dele. **Somente leitura
 |---|---|---|---|
 | `url` | string | obrigatório | `https://www.pinterest.com/<user>/<board>/` ou `<user>/<board>`. Só boards públicos |
 | `limit` | inteiro de 1 a 100 | `search.limit`, senão 24 | |
+| `cursor` | string | nenhum | O `next` de um resultado anterior do `collection` para o mesmo board |
 | `sheet` | booleano | `false` | Devolve também uma Sheet numerada |
 
 Requisição:
@@ -590,7 +592,7 @@ Salvar uma Ref que já está no Board não escreve nada e responde a partir da L
 }
 ```
 
-A ferramenta baixa a imagem de uma Ref no maior tamanho, não um arquivo de vídeo. O layout, os nomes de arquivo e as regras de segurança estão em [Biblioteca e moodboards](Library-And-Moodboards).
+A ferramenta baixa a imagem de uma Ref no maior tamanho, não um arquivo de vídeo. O layout, os nomes de arquivo e as regras de segurança estão em [Biblioteca e moodboards](Library-And-Moodboards-pt-BR).
 
 **Erros**
 
@@ -628,7 +630,7 @@ Resultado:
 }
 ```
 
-A página é HTML e CSS puros, sem script. Ela mostra as Refs, a paleta combinada e os créditos, no visual da [Identidade visual](Brand). Rode de novo depois de salvar mais e ela substitui a página. Nunca toca nas imagens, nos Sidecars nem no `index.json`. Veja [Biblioteca e moodboards](Library-And-Moodboards#moodboards).
+A página é HTML e CSS puros, sem script. Ela mostra as Refs, a paleta combinada e os créditos, no visual da [Identidade visual](Brand). Rode de novo depois de salvar mais e ela substitui a página. Nunca toca nas imagens, nos Sidecars nem no `index.json`. Veja [Biblioteca e moodboards](Library-And-Moodboards-pt-BR#moodboards).
 
 ![Uma página de Moodboard para o Board poster typography](assets/examples/moodboard.jpg)
 
@@ -707,11 +709,11 @@ Cinco das seis Refs que a Source deu eram mais estreitas que 1000 px, então sob
 
 > Só será lançada se o teste com login passar ([ADR 0004](ADR-0004-Optional-Login)). Senão, fica desligada e o motivo é documentado.
 
-Recebe `image`, um caminho de arquivo local, e devolve Refs parecidas com ela. A busca visual do Pinterest responde 401 sem login (medido em 2026-12-02), então ela precisa de um [login](Login). Não está registrada hoje.
+Recebe `image`, um caminho de arquivo local, e devolve Refs parecidas com ela. A busca visual do Pinterest responde 401 sem login (medido em 2026-12-02), então ela precisa de um [login](Login-pt-BR). Não está registrada hoje.
 
 ### `health`
 
-Sem parâmetros. Testa cada Capability de cada Source, e uma falha aciona o Hunter. Não está registrada hoje. Veja [Resiliência](Resilience#hunter-and-health-planned-m4).
+Sem parâmetros. Testa cada Capability de cada Source, e uma falha aciona o Hunter. Não está registrada hoje. Veja [Resiliência](Resilience-pt-BR#hunter-e-health-planejado-m4).
 
 ## Solução de problemas / FAQ
 
