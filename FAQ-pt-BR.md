@@ -36,7 +36,7 @@ Encontre a sua pergunta em Instalação, Uso, Library, Pinterest e termos ou Pri
 
 **Por que `search` devolve menos Refs do que o meu `limit`?** Os filtros e a remoção de Reposts rodam depois que o Pinterest responde, e às vezes o Pinterest encerra um feed mais cedo. Passe `next` como `cursor` para ver mais ([Tools](Tools-pt-BR#search)).
 
-**Por que não consigo chamar `related` ou `get` em um resultado de busca?** O Pinterest sem login não dá pin id aos resultados de busca, então não há o que consultar. Cole um link de pin ([Solução de problemas](Troubleshooting-pt-BR#uma-ref-de-search-não-funciona-em-get-ou-related)).
+**Por que não consigo chamar `related` ou `get` em um resultado de busca?** Só sem login: o Pinterest então não dá pin id aos resultados de busca, então não há o que consultar. Cole um link de pin, ou configure o [login](Login-pt-BR) opcional, que dá ids reais aos resultados de busca. ([Solução de problemas](Troubleshooting-pt-BR#uma-ref-de-search-não-funciona-em-get-ou-related)).
 
 **Qual é a diferença entre `#3` e `p:3f9a`?** `#3` é uma posição no último resultado e muda a cada nova busca. `p:3f9a` é estável durante a sessão inteira. Nenhum dos dois sobrevive a uma nova sessão ([Tools](Tools-pt-BR#handles)).
 
@@ -44,9 +44,9 @@ Encontre a sua pergunta em Instalação, Uso, Library, Pinterest e termos ou Pri
 
 **O que acontece quando uma Source não consegue fazer algo?** A ferramenta responde com um erro claro que nomeia a Source e a Capability ([Tools](Tools-pt-BR#solução-de-problemas--faq)).
 
-**O `visual_search` vem aí?** Só se o teste com login funcionar. Ele não foi construído ([Tools](Tools-pt-BR#visual_search)).
+**O que o `crop` faz no `visual_search`?** Ele limita a busca a uma região da imagem do pin. `{ "x": 0, "y": 0, "w": 1, "h": 0.5 }` é a metade de cima. Deixe de fora para usar a imagem inteira. O `visual_search` precisa de um [login](Login-pt-BR) ([Tools](Tools-pt-BR#visual_search)).
 
-**O que limita o fato de o Pinterest estar sem login?** Funcionam: `related` de um salto a partir de um pin que você cola, boards públicos, detalhes de pin e busca. Boards privados e busca visual exigem login, que está planejado ([Sources](Sources-pt-BR#capabilities)).
+**O que limita o fato de o Pinterest estar sem login?** Funcionam: `related` de um salto a partir de um pin que você cola, boards públicos, detalhes de pin e busca. A busca visual e o encadeamento do `related` a partir de resultados de busca precisam do [login](Login-pt-BR) opcional. Boards privados com login não foram testados ([Sources](Sources-pt-BR#capabilities)).
 
 ## Library
 

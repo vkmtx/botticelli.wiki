@@ -23,7 +23,7 @@ Where each one shows up:
 - 0001: [Architecture](Architecture#the-source-interface) and [Writing a Source](Writing-A-Source).
 - 0002: [Privacy and terms](Privacy-And-Terms) and [Resilience](Resilience).
 - 0003: [Architecture](Architecture#the-pipeline) (the pipeline works on thumbnails).
-- 0004: [Login](Login). The login is planned (M5, #6), so the decision is accepted before the code exists.
+- 0004: [Login](Login). The login is built (M5, #6) and was probed live on 2026-12-05.
 - 0005: [Tools](Tools#frames) (the `frames` tool and its ffmpeg requirement).
 
 ## How to write an ADR
